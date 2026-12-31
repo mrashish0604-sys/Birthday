@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dce5">
+<title>A Birthday Surprise for Anjali</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--blush:#f8dce5;--pink:#efb7c9;--rose:#b84e70;--deep:#783047;--gold:#c79a62;--cream:#fff9f3;--ink:#593442}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'DM Sans',sans-serif;color:var(--ink)}
+body{background:radial-gradient(circle at 20% 10%,#fff7f7,transparent 32%),linear-gradient(135deg,#fbe8ed,#f2c9d6 55%,#f9e8dc);overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer;border:0}
+#ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.particle{position:absolute;bottom:-30px;width:8px;height:8px;border-radius:50%;background:#fff3bd;box-shadow:0 0 14px #fff1a8;opacity:.8;animation:rise var(--dur) linear forwards}
+.petal{position:absolute;top:-30px;width:13px;height:20px;border-radius:80% 10% 80% 10%;background:linear-gradient(135deg,#fff0f4,#d66f91);opacity:.75;transform:rotate(25deg);animation:fall var(--dur) linear forwards}
+@keyframes rise{to{transform:translate3d(var(--dx),-110vh,0) scale(.2);opacity:0}}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(500deg);opacity:0}}
+.app{min-height:100svh;display:flex;flex-direction:column;position:relative;z-index:1}
+.topbar{width:min(1100px,92%);margin:20px auto 0;display:flex;justify-content:space-between;align-items:center;color:#98536b;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.brand{font-family:'Playfair Display',serif;letter-spacing:.08em;font-size:13px}
+.page-count{border:1px solid #d9a8b8;padding:8px 13px;border-radius:30px;background:#fff8f5aa}
+.pages{width:100%;flex:1;display:grid;place-items:center;padding:20px 16px 100px}
+.page{display:none;width:min(960px,100%);min-height:min(690px,calc(100svh - 160px));position:relative;text-align:center;align-items:center;justify-content:center;flex-direction:column;padding:clamp(18px,4vw,48px);border:1px solid #ffffffa8;border-radius:28px;background:linear-gradient(145deg,#fffaf7e8,#f9e5e9d9);box-shadow:0 25px 70px #92516a20,inset 0 1px #fff;overflow:hidden}
+.page.active{display:flex;animation:pageIn .8s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(20px) scale(.975);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.page:before{content:"";position:absolute;inset:12px;border:1px solid #d6a4b34d;border-radius:20px;pointer-events:none}
+h1,h2,.script{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(36px,7vw,76px);line-height:1.08;margin:12px 0;color:#9d4562}
+h2{font-size:clamp(27px,4vw,42px);margin:8px 0 16px;color:#9b4c65}
+.script{font-family:'Great Vibes',cursive;font-size:clamp(32px,5vw,52px);color:#a94d6a}
+.sub{font-size:clamp(13px,2vw,16px);line-height:1.8;color:#936879;max-width:620px}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#b17a89}
+.btn{padding:13px 23px;border-radius:30px;background:linear-gradient(135deg,#c66d89,#9d3f5e);color:white;box-shadow:0 8px 20px #a64c6b38;letter-spacing:.06em;font-size:12px;text-transform:uppercase;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px #a64c6b55}
+.btn.secondary{background:#fff8f6;color:#9d4c68;border:1px solid #d9a5b5;box-shadow:none}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:12;align-items:center}
+.nav .btn{min-width:112px}.nav.hidden{display:none}
+.heart{width:145px;height:130px;position:relative;margin:8px auto 25px;filter:drop-shadow(0 12px 15px #bd55774d);animation:beat 1.35s ease-in-out infinite;cursor:pointer}
+.heart:before,.heart:after{content:"";position:absolute;width:76px;height:118px;background:linear-gradient(145deg,#ffb8ca,#c7436d 68%,#8f3151);border-radius:76px 76px 12px 12px;top:0}
+.heart:before{left:72px;transform:rotate(-45deg);transform-origin:0 100%}
+.heart:after{left:0;transform:rotate(45deg);transform-origin:100% 100%}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.06)}}
+.lockbox{width:min(350px,100%);display:flex;gap:10px;margin:22px auto 8px}
+.lockbox input{min-width:0;flex:1;border:1px solid #d8a4b4;border-radius:28px;padding:14px 18px;background:#fffaf9;text-align:center;letter-spacing:.18em;color:#87465c;outline:none}
+.error{height:20px;color:#b33f5c;font-size:12px}
+.reveal-title span{display:inline-block;opacity:0;animation:letter .55s forwards}
+@keyframes letter{to{opacity:1;transform:translateY(0)}from{opacity:0;transform:translateY(18px)}}
+.tree-wrap{height:230px;width:min(440px,100%);position:relative;margin:0 auto 10px}
+.tree-trunk{position:absolute;bottom:0;left:50%;width:15px;height:0;background:linear-gradient(90deg,#573629,#9b684e,#503025);border-radius:10px;transform:translateX(-50%);animation:grow 2s .2s forwards}
+@keyframes grow{to{height:180px}}
+.branch{position:absolute;bottom:65px;left:50%;width:8px;height:0;background:#704735;border-radius:8px;transform-origin:bottom;animation:branch 1.3s 1.4s forwards}
+.branch.b1{transform:rotate(-48deg)}.branch.b2{transform:rotate(48deg)}
+@keyframes branch{to{height:110px}}
+.canopy{position:absolute;left:50%;top:5px;width:230px;height:190px;transform:translateX(-50%) scale(.1);opacity:0;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 35% 30%,#ffe5ed 0 4px,transparent 5px),radial-gradient(circle at 65% 55%,#f7b9cc 0 5px,transparent 6px),radial-gradient(circle at 50% 40%,#e98baa 0 6px,transparent 7px),radial-gradient(ellipse,#d87999aa,#eeb4c8aa 60%,transparent 70%);animation:canopy 1.8s 2.1s forwards}
+@keyframes canopy{to{opacity:1;transform:translateX(-50%) scale(1)}}
+.letter-scene{perspective:1000px;margin:15px auto 20px;width:min(440px,100%);height:270px;position:relative}
+.envelope{position:absolute;inset:38px 25px 25px;background:linear-gradient(145deg,#fff8ef,#eac8b9);border-radius:8px;box-shadow:0 20px 35px #79445b30;cursor:pointer;transform-style:preserve-3d}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 49%,#d9b2a7 50%,transparent 51%),linear-gradient(225deg,transparent 49%,#f5dfd4 50%,transparent 51%);opacity:.7}
+.flap{position:absolute;top:0;left:0;width:100%;height:60%;background:linear-gradient(135deg,#f9e9df,#d9a99e);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s;z-index:3}
+.seal{position:absolute;z-index:4;left:50%;top:42%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#f6d7b0,#a66c50 70%);color:#fff;font-size:21px;box-shadow:0 4px 12px #78422d66;transition:.5s}
+.card{position:absolute;z-index:2;left:8%;right:8%;bottom:18px;min-height:200px;padding:22px 20px;background:#fffdf8;border:1px solid #ead4c7;box-shadow:0 8px 25px #8d526033;opacity:0;transform:translateY(55px) rotateX(-12deg);transition:1s;display:flex;flex-direction:column;justify-content:center}
+.letter-scene.open .flap{transform:rotateX(180deg);z-index:1}.letter-scene.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.2)}.letter-scene.open .card{opacity:1;transform:translateY(-30px) rotateX(0);transition-delay:.35s}
+.card p{font-family:'Great Vibes',cursive;font-size:clamp(19px,3vw,25px);line-height:1.3;margin:5px;color:#8e4a62}
+.cake-area{width:min(650px,100%);height:360px;position:relative;display:flex;justify-content:center;align-items:flex-end;margin:0 auto}
+.cake{position:relative;width:310px;height:290px;filter:drop-shadow(0 18px 18px #6c3e4c2b);transition:transform 1s}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:18px 18px 12px 12px;background:linear-gradient(90deg,#e9d9d2,#fffaf4 22%,#fff 55%,#dfc9c1);border-bottom:8px solid #e5c9c2;box-shadow:inset 0 8px 10px #fff}
+.tier:before{content:"";position:absolute;top:10px;left:8%;width:84%;height:15px;border-radius:50%;background:repeating-radial-gradient(ellipse at center,#d97799 0 5px,#f6c2d0 6px 11px);opacity:.9}
+.tier.bottom{bottom:0;width:100%;height:105px}.tier.mid{bottom:94px;width:78%;height:90px}.tier.top{bottom:174px;width:56%;height:75px}
+.icing{position:absolute;top:0;left:0;right:0;height:24px;border-radius:50%;background:linear-gradient(#fff,#f8e9e7)}
+.candle{position:absolute;bottom:242px;left:50%;width:8px;height:42px;background:repeating-linear-gradient(135deg,#f4b1c4 0 5px,#fff 5px 10px);transform:translateX(-50%);border-radius:4px}
+.flame{position:absolute;top:-18px;left:1px;width:7px;height:13px;border-radius:70% 30% 60% 40%;background:#ffc65b;box-shadow:0 0 14px #ffb83d;animation:flicker .5s infinite alternate}
+@keyframes flicker{to{transform:scale(.75) rotate(10deg)}}
+.knife{position:absolute;right:3%;bottom:55px;width:145px;height:34px;transform:rotate(-22deg);cursor:pointer;z-index:4;transition:1s;filter:drop-shadow(0 5px 5px #543b3b55)}
+.knife .blade{position:absolute;left:0;top:3px;width:100px;height:24px;background:linear-gradient(180deg,#fff,#9da8af 45%,#e9eef0);clip-path:polygon(0 0,100% 0,82% 100%,0 100%);border-radius:3px}
+.knife .handle{position:absolute;right:0;top:4px;width:52px;height:18px;border-radius:5px 12px 12px 5px;background:linear-gradient(#70434b,#2e2027);border:1px solid #d4a4a9}
+.cut-line{position:absolute;left:50%;top:14%;height:78%;width:3px;background:#c77a90;opacity:0;transform:rotate(12deg);box-shadow:0 0 7px #c77a90}
+.cake-area.cut .knife{transform:translate(-190px,-110px) rotate(-65deg);opacity:.1}
+.cake-area.cut .cut-line{opacity:1;animation:cutline .6s}
+.cake-area.cut .cake{transform:translateX(-8px)}
+@keyframes cutline{from{height:0}to{height:78%}}
+.balloon{position:absolute;width:54px;height:70px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 30% 25%,#fff8,transparent 25%),linear-gradient(135deg,#f8b4c7,#c75e80);box-shadow:inset -8px -8px 14px #923b5b33}
+.balloon:after{content:"";position:absolute;left:50%;bottom:-35px;height:38px;border-left:1px solid #bd8c9a}
+.bal1{left:6%;top:25px}.bal2{right:6%;top:12px;background:linear-gradient(135deg,#f7d7a6,#c78c5b)}
+.celebrate{opacity:0;transform:translateY(10px);transition:1s}.cut .celebrate{opacity:1;transform:none}
+.bouquet{height:245px;width:300px;position:relative;margin:10px auto 0;opacity:0;transform:translateY(70px) scale(.7);transition:1.2s}
+.bouquet.show{opacity:1;transform:none}
+.wrap{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:220px;height:150px;background:linear-gradient(100deg,#d6a2ad,#fff0e7 45%,#c67d91);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);box-shadow:0 12px 22px #75475b33}
+.stem{position:absolute;bottom:52px;left:50%;height:120px;width:4px;background:#537d5c;transform-origin:bottom;border-radius:5px}
+.rose{position:absolute;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#7e2545 0 8%,#d84c75 9% 22%,#f08da8 23% 37%,#bd3e65 38% 55%,#ed9cb2 56%);box-shadow:0 7px 14px #9d3c5d55}
+.r1{left:95px;top:15px}.r2{left:43px;top:58px;transform:scale(.86)}.r3{right:40px;top:54px;transform:scale(.9)}.r4{left:120px;top:80px;transform:scale(.8)}
+.bloom .rose{animation:bloom .7s backwards}.bloom .r2{animation-delay:.3s}.bloom .r3{animation-delay:.6s}.bloom .r4{animation-delay:.9s}
+@keyframes bloom{from{transform:scale(.1);opacity:0}to{opacity:1}}
+.ribbon-scene{width:min(600px,100%);height:220px;display:grid;place-items:center;position:relative}
+.ribbon{position:relative;width:180px;height:150px;cursor:pointer;filter:drop-shadow(0 10px 10px #8b50613b);transition:1s}
+.ribbon .loop{position:absolute;width:90px;height:85px;border:17px solid #d7839d;border-radius:60% 60% 50% 50%;top:15px;background:linear-gradient(135deg,#f8c4d1,#b95070);box-shadow:inset 4px 4px 10px #fff7}
+.ribbon .loop.left{left:0;transform:rotate(25deg)}.ribbon .loop.right{right:0;transform:rotate(-25deg)}
+.ribbon .knot{position:absolute;left:66px;top:50px;width:48px;height:45px;border-radius:12px;background:linear-gradient(135deg,#f5c5d0,#a94464);z-index:2}
+.ribbon .tail{position:absolute;top:85px;width:48px;height:90px;background:linear-gradient(90deg,#b64f70,#f0a9bb);clip-path:polygon(0 0,100% 0,80% 100%,50% 82%,20% 100%)}.ribbon .tail.a{left:28px;transform:rotate(12deg)}.ribbon .tail.b{right:28px;transform:rotate(-12deg)}
+.ribbon.open{transform:scale(1.35) rotate(18deg);opacity:0;pointer-events:none}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;width:min(620px,100%);margin:20px auto;opacity:0;transform:translateY(25px);transition:1s}
+.gallery.show{opacity:1;transform:none}
+.photo{position:relative;padding:9px;background:linear-gradient(135deg,#f6dfc6,#b7836b,#f9e8d9);border-radius:9px;box-shadow:0 12px 24px #74425324;aspect-ratio:1/1.03;overflow:hidden;transition:.3s}
+.photo:nth-child(2){transition-delay:.15s}.photo:nth-child(3){transition-delay:.3s}.photo:nth-child(4){transition-delay:.45s}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;border:4px solid #fff8f3;border-radius:3px;background:linear-gradient(135deg,#f8e6eb,#edd2d8)}
+.photo:after{content:"✿";position:absolute;right:12px;top:7px;color:#b66a80;text-shadow:0 1px white;font-size:18px}
+.gallery-caption{font-family:'Great Vibes',cursive;font-size:clamp(24px,4vw,36px);color:#98455f;margin:10px 0 0}
+.music{position:fixed;top:16px;right:4%;z-index:15;border:1px solid #d7a5b5;background:#fff9f4d9;color:#99516a;border-radius:30px;padding:9px 13px;font-size:11px}
+@media(max-width:600px){.pages{padding:14px 10px 92px}.page{min-height:calc(100svh - 140px);padding:28px 18px;border-radius:22px}.topbar{margin-top:14px}.lockbox{flex-direction:column}.lockbox .btn{width:100%}.letter-scene{height:255px}.cake-area{height:310px}.cake{transform:scale(.82);transform-origin:bottom center}.knife{right:-2%;bottom:48px;transform:scale(.8) rotate(-22deg)}.cake-area.cut .knife{transform:translate(-125px,-95px) rotate(-65deg) scale(.8)}.bal1{left:-2%}.bal2{right:-2%}.nav{bottom:12px}.nav .btn{min-width:100px;padding:12px 15px}.gallery{gap:9px}.photo{padding:6px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="ambient" aria-hidden="true"></div>
+<button class="music" id="musicBtn" type="button">♫ Play music</button>
+<audio id="music" loop preload="none">
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946c7a0a5e.mp3?filename=romantic-piano-124997.mp3" type="audio/mpeg">
+</audio>
+<div class="app">
+<header class="topbar"><div class="brand">A LITTLE BIRTHDAY MAGIC</div><div class="page-count" id="count">01 / 05</div></header>
+<main class="pages">
+<section class="page active" id="p1">
+  <div class="eyebrow">A secret little surprise</div>
+  <div class="heart" aria-label="Glowing heart"></div>
+  <h1 style="font-size:clamp(30px,5vw,48px)">a little something<br>for you...</h1>
+  <p class="sub">A tiny world of flowers, wishes and lovely memories is waiting.</p>
+  <form class="lockbox" id="unlockForm"><input id="password" type="password" placeholder="Enter the secret code" aria-label="Password" autocomplete="off"><button class="btn" type="submit">Unlock ✧</button></form>
+  <div class="error" id="error" aria-live="polite"></div>
+  <div id="birthdayReveal" hidden>
+    <h1 class="reveal-title" id="happyTitle">Happy Birthday</h1>
+    <div class="tree-wrap"><div class="tree-trunk"></div><div class="branch b1"></div><div class="branch b2"></div><div class="canopy"></div></div>
+    <div class="script">Happy Birthday, Anjali</div>
+    <p class="sub">May your life always bloom with happiness.</p>
+  </div>
+</section>
+<section class="page" id="p2">
+  <div class="eyebrow">A note from the heart</div><h2>A little birthday letter</h2>
+  <p class="sub">Tap the envelope to open your surprise.</p>
+  <div class="letter-scene" id="letterScene">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open birthday envelope">
+      <div class="card"><p>Happy Birthday, Anjali! 💗</p><p>May your special day be filled with endless happiness, beautiful memories and countless reasons to smile. May every dream of yours come true and may your life always shine with love and positivity.</p><p>You deserve all the beautiful things life has to offer. Keep smiling and stay amazing, always! 🌷✨</p><p>With lots of love,<br>Ashish ❤️</p></div>
+      <div class="flap"></div><div class="seal">♥</div>
+    </div>
+  </div>
+  <p class="sub" id="letterHint">A little surprise is sealed inside.</p>
+</section>
+<section class="page" id="p3">
+  <div class="eyebrow">Make a birthday wish</div><h2>Let the celebration begin!</h2>
+  <p class="sub">Tap the silver cake knife to cut the cake.</p>
+  <div class="cake-area" id="cakeArea">
+    <div class="balloon bal1"></div><div class="balloon bal2"></div>
+    <div class="cake"><div class="tier bottom"><div class="icing"></div></div><div class="tier mid"><div class="icing"></div></div><div class="tier top"><div class="icing"></div></div><div class="candle"><div class="flame"></div></div><div class="cut-line"></div></div>
+    <div class="knife" id="knife" role="button" tabindex="0" aria-label="Cut the birthday cake"><div class="blade"></div><div class="handle"></div></div>
+  </div>
+  <div class="celebrate"><h2 class="script">Once Again, Happy Birthday Anjali!</h2><p class="sub">May this year bring you sweet moments and bright beginnings. ✨</p></div>
+  <p class="sub" id="cakeHint">Your cake is waiting...</p>
+</section>
+<section class="page" id="p4">
+  <div class="eyebrow">A bloom just for you</div><h2>One more little surprise for you...</h2>
+  <div class="heart" id="surpriseHeart" aria-label="Reveal the bouquet"></div>
+  <p class="sub" id="heartHint">Tap the glowing heart to reveal your flowers.</p>
+  <div class="bouquet" id="bouquet"><div class="stem" style="transform:rotate(-25deg)"></div><div class="stem" style="transform:rotate(20deg)"></div><div class="stem" style="transform:rotate(5deg)"></div><div class="wrap"></div><div class="rose r1"></div><div class="rose r2"></div><div class="rose r3"></div><div class="rose r4"></div></div>
+  <div id="bouquetMessage" hidden><div class="script">Anjali, This Is For You 🌹</div><p class="sub">Because you deserve all the beautiful things in this world.</p></div>
+</section>
+<section class="page" id="p5">
+  <div class="eyebrow">The sweetest memories</div><h2>There's something special waiting for you...</h2>
+  <p class="sub" id="ribbonHint">Tap the ribbon to unwrap your final surprise.</p>
+  <div class="ribbon-scene"><div class="ribbon" id="ribbon" role="button" tabindex="0" aria-label="Unwrap photo gallery"><div class="loop left"></div><div class="loop right"></div><div class="knot"></div><div class="tail a"></div><div class="tail b"></div></div></div>
+  <div class="gallery" id="gallery">
+    <div class="photo"><img src="images/photo1.jpg" alt="Memory photograph one"></div>
+    <div class="photo"><img src="images/photo2.jpg" alt="Memory photograph two"></div>
+    <div class="photo"><img src="images/photo3.jpg" alt="Memory photograph three"></div>
+    <div class="photo"><img src="images/photo4.jpg" alt="Memory photograph four"></div>
+  </div>
+  <div id="finalWords" hidden><div class="gallery-caption">Every moment with you is a beautiful memory. 💗</div><h2>Happy Birthday, Anjali!</h2><p class="script">With love, Ashish ❤️</p></div>
+</section>
+</main>
+<nav class="nav hidden" id="nav"><button class="btn secondary" id="backBtn" type="button">← Back</button><button class="btn" id="nextBtn" type="button">Next page →</button></nav>
+</div>
+<script>
+(() => {
+ const pages=[...document.querySelectorAll('.page')], count=document.getElementById('count'), nav=document.getElementById('nav');
+ let current=0, unlocked=false;
+ const ambient=document.getElementById('ambient');
+ function sprinkle(kind='both',amount=22){
+   for(let i=0;i<amount;i++){
+    const el=document.createElement('i');el.className=kind==='petal'?'petal':'particle';
+    el.style.left=Math.random()*100+'%';el.style.setProperty('--dur',(5+Math.random()*7)+'s');el.style.setProperty('--dx',(Math.random()*150-75)+'px');
+    el.style.animationDelay=(Math.random()*2)+'s';ambient.appendChild(el);setTimeout(()=>el.remove(),14000);
+   }
+ }
+ setInterval(()=>sprinkle(Math.random()>.5?'petal':'spark',5),850);sprinkle('spark',30);
+ function showPage(n){
+   if(!unlocked&&n>0)return;
+   current=Math.max(0,Math.min(4,n));
+   pages.forEach((p,i)=>{p.classList.toggle('active',i===current);});
+   count.textContent=String(current+1).padStart(2,'0')+' / 05';
+   nav.classList.toggle('hidden',current===0);
+   document.getElementById('backBtn').style.visibility=current===1?'hidden':'visible';
+   document.getElementById('nextBtn').textContent=current===4?'Replay ↻':'Next page →';
+   if(current===0&&unlocked){document.getElementById('birthdayReveal').hidden=false;}
+   window.scrollTo({top:0,behavior:'smooth'});
+ }
+ document.getElementById('unlockForm').addEventListener('submit',e=>{
+   e.preventDefault();const val=document.getElementById('password').value.trim().toUpperCase();
+   if(val==='29MARCH'){
+    unlocked=true;document.getElementById('error').textContent='';
+    document.querySelector('#p1 .heart').style.transform='scale(1.8)';
+    document.querySelector('#p1 .heart').style.filter='drop-shadow(0 0 30px #f7a7c0)';
+    sprinkle('spark',70);
+    setTimeout(()=>{document.getElementById('unlockForm').hidden=true;document.querySelector('#p1>.sub').hidden=true;document.getElementById('birthdayReveal').hidden=false;const t=document.getElementById('happyTitle');t.innerHTML='';'Happy Birthday'.split('').forEach((c,i)=>{let s=document.createElement('span');s.textContent=c===' '?' ':c;s.style.animationDelay=(i*.09)+'s';t.appendChild(s)});},650);
+   }else{document.getElementById('error').textContent='That code doesn’t match. Try again ✧';}
+ });
+ document.getElementById('backBtn').addEventListener('click',()=>showPage(current-1));
+ document.getElementById('nextBtn').addEventListener('click',()=>{if(current===4){showPage(0);unlocked=true;document.getElementById('birthdayReveal').hidden=false;}else showPage(current+1)});
+ function activate(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
+ activate(document.getElementById('envelope'),()=>{const s=document.getElementById('letterScene');s.classList.toggle('open');document.getElementById('letterHint').textContent=s.classList.contains('open')?'A birthday wish, just for you.':'A little surprise is sealed inside.';if(s.classList.contains('open'))sprinkle('spark',25)});
+ let cut=false;activate(document.getElementById('knife'),()=>{
+   if(cut)return;cut=true;const a=document.getElementById('cakeArea');a.classList.add('cut');a.classList.add('celebration');document.getElementById('cakeHint').textContent='A sweet birthday moment!';document.querySelector('#p3').classList.add('cut');sprinkle('petal',35);sprinkle('spark',45);
+   document.querySelectorAll('.balloon').forEach((b,i)=>setTimeout(()=>{b.style.transition='.45s';b.style.transform='scale(1.7)';b.style.opacity='0'},i*250));
+ });
+ let bouquetShown=false;activate(document.getElementById('surpriseHeart'),()=>{
+   if(bouquetShown)return;bouquetShown=true;document.getElementById('bouquet').classList.add('show','bloom');document.getElementById('bouquetMessage').hidden=false;document.getElementById('heartHint').hidden=true;sprinkle('petal',45);sprinkle('spark',50);
+ });
+ let ribbonOpened=false;activate(document.getElementById('ribbon'),()=>{
+   if(ribbonOpened)return;ribbonOpened=true;document.getElementById('ribbon').classList.add('open');document.getElementById('ribbonHint').textContent='A few favourite moments, gathered together...';setTimeout(()=>{document.getElementById('gallery').classList.add('show');document.getElementById('finalWords').hidden=false;sprinkle('petal',40);sprinkle('spark',45)},700);
+ });
+ const audio=document.getElementById('music'),musicBtn=document.getElementById('musicBtn');let playing=false;
+ musicBtn.addEventListener('click',async()=>{try{if(!playing){await audio.play();playing=true;musicBtn.textContent='♫ Pause music'}else{audio.pause();playing=false;musicBtn.textContent='♫ Play music'}}catch(e){musicBtn.textContent='Music unavailable';}});
+})();
+</script>
+</body>
+</html>
